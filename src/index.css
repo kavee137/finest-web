@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #080808;
+  --color-carbon: #111111;
+  --color-graphite: #18181b;
+  --color-silver: #c5c8ce;
+  --color-champagne: #c9a86a;
+  --color-champagne-light: #e5cfa3;
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root,
+  html.dark {
+    color-scheme: dark;
+    --bg-primary: #07080d;
+    --bg-secondary: #101218;
+    --bg-card: #111216;
+    --bg-elevated: #0b0c10;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --accent-gold: #c9a86a;
+    --accent-gold-strong: #e5cfa3;
+    --glass-bg: rgba(16, 18, 24, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  html.light {
+    color-scheme: light;
+    --bg-primary: #f6f5f1;
+    --bg-secondary: #eceae4;
+    --bg-card: #ffffff;
+    --bg-elevated: #fbfaf7;
+    --text-primary: #111214;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --border-subtle: rgba(17, 18, 20, 0.1);
+    --accent-gold: #9a7437;
+    --accent-gold-strong: #805d26;
+    --glass-bg: rgba(255, 255, 255, 0.84);
+    --glass-border: rgba(17, 18, 20, 0.1);
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: rgba(201, 168, 106, 0.32);
+    color: inherit;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #71717a, #c9a86a);
+  border-radius: 9999px;
+}
+
+html.dark .text-metallic {
+  background: linear-gradient(135deg, #ffffff 0%, #d2d6de 45%, #8d939e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .text-metallic {
+  background: linear-gradient(135deg, #111214 0%, #374151 55%, #6b7280 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .text-champagne-gradient {
+  background: linear-gradient(135deg, #f3e3c3 0%, #c9a86a 55%, #9a7b45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .text-champagne-gradient {
+  background: linear-gradient(135deg, #9a7437 0%, #7c5a24 60%, #5c4014 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.metallic-border {
+  position: relative;
+}
+
+.metallic-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(201, 168, 106, 0.28) 45%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+html.light .metallic-border::before {
+  background: linear-gradient(
+    135deg,
+    rgba(17, 18, 20, 0.14),
+    rgba(154, 116, 55, 0.35) 45%,
+    rgba(17, 18, 20, 0.08) 100%
+  );
+}
+
+/* Architectural Studio Grid Overlay */
+.studio-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.studio-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(17, 18, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 18, 20, 0.05) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+/* Soft studio image edge blend for dark showroom centerpiece */
+.hero-car-blend {
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 52%,
+    #000000 54%,
+    rgba(0, 0, 0, 0.72) 72%,
+    transparent 96%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 52%,
+    #000000 54%,
+    rgba(0, 0, 0, 0.72) 72%,
+    transparent 96%
+  );
+}
+
+/* Chamfered corner button inspired by modern supercar HUDs */
+.chamfer-btn {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
