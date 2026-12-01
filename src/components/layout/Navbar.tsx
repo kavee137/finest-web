@@ -48,9 +48,18 @@ export function Navbar({ onNavigate, isReady = true }: NavbarProps) {
   return (
     <>
       <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: -14 }}
-        animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
-        transition={{ duration: 0.85, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        initial={
+          prefersReducedMotion
+            ? false
+            : { opacity: 0, z: 280, scale: 1.12, y: -16 }
+        }
+        animate={
+          isReady
+            ? { opacity: 1, z: 0, scale: 1, y: 0 }
+            : { opacity: 0, z: 280, scale: 1.12, y: -16 }
+        }
+        style={{ transformPerspective: 900 }}
+        transition={{ duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'border-b border-black/10 bg-[#f6f5f1]/90 py-2.5 backdrop-blur-md dark:border-white/10 dark:bg-[#07080d]/90'

@@ -56,7 +56,7 @@ const HERO_SLIDES: HeroShowcaseSlide[] = [
   },
 ];
 
-const EASE_LUXURY = [0.22, 1, 0.36, 1] as const;
+const EASE_LUXURY = [0.16, 1, 0.3, 1] as const;
 
 export function HeroSection({
   onExploreCollection,
@@ -107,46 +107,70 @@ export function HeroSection({
         }`}
       />
 
-      {/* Step 3: Centered Halo Circle Ring */}
+      {/* Step 4: Centered Halo Circle Ring */}
       <motion.div
         aria-hidden="true"
-        initial={shouldAnimate ? { opacity: 0, scale: 0.92 } : false}
-        animate={isReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
-        transition={{ duration: 1.0, delay: 0.6, ease: EASE_LUXURY }}
-        className="pointer-events-none absolute top-[46%] left-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/10 sm:h-[470px] sm:w-[470px] lg:h-[550px] lg:w-[550px] dark:border-white/12"
+        initial={shouldAnimate ? { opacity: 0, z: 360, scale: 1.15 } : false}
+        animate={
+          isReady
+            ? { opacity: 1, z: 0, scale: 1 }
+            : { opacity: 0, z: 360, scale: 1.15 }
+        }
+        style={{ transformPerspective: 900 }}
+        transition={{ duration: 1.05, delay: 0.72, ease: EASE_LUXURY }}
+        className="pointer-events-none absolute top-[46%] left-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/10 will-change-transform sm:h-[470px] sm:w-[470px] lg:h-[550px] lg:w-[550px] dark:border-white/12"
       />
 
       {/* Main Centered Editorial Stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 lg:px-10">
-        {/* Step 1 & 2: Eyebrow + Monumental Typography */}
-        <div className="relative z-10 text-center select-none">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 [perspective:900px] lg:px-10">
+        {/* Step 2 & 3: Eyebrow + Monumental Typography */}
+        <div className="relative z-10 text-center select-none [transform-style:preserve-3d]">
           <motion.p
-            initial={shouldAnimate ? { opacity: 0, y: 12 } : false}
-            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.85, delay: 0.25, ease: EASE_LUXURY }}
-            className="font-mono text-[10px] font-medium tracking-[0.45em] text-[#9A7437] uppercase sm:text-xs dark:text-[#E5CFA3]"
+            initial={
+              shouldAnimate ? { opacity: 0, z: 420, scale: 1.15, y: -20 } : false
+            }
+            animate={
+              isReady
+                ? { opacity: 1, z: 0, scale: 1, y: 0 }
+                : { opacity: 0, z: 420, scale: 1.15, y: -20 }
+            }
+            style={{ transformPerspective: 900 }}
+            transition={{ duration: 1.0, delay: 0.28, ease: EASE_LUXURY }}
+            className="font-mono text-[10px] font-medium tracking-[0.45em] text-[#9A7437] uppercase will-change-transform sm:text-xs dark:text-[#E5CFA3]"
           >
             BEYOND THE
           </motion.p>
 
           <motion.h1
-            initial={shouldAnimate ? { opacity: 0, y: 20 } : false}
-            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.95, delay: 0.45, ease: EASE_LUXURY }}
-            className="font-display text-[4.75rem] leading-[0.84] font-extrabold tracking-[0.04em] text-[#111214] uppercase sm:text-[8.5rem] lg:text-[11.25rem] dark:text-white"
+            initial={shouldAnimate ? { opacity: 0, z: 520, scale: 1.25 } : false}
+            animate={
+              isReady
+                ? { opacity: 1, z: 0, scale: 1 }
+                : { opacity: 0, z: 520, scale: 1.25 }
+            }
+            style={{ transformPerspective: 900 }}
+            transition={{ duration: 1.15, delay: 0.5, ease: EASE_LUXURY }}
+            className="font-display text-[4.75rem] leading-[0.84] font-extrabold tracking-[0.04em] text-[#111214] uppercase will-change-transform sm:text-[8.5rem] lg:text-[11.25rem] dark:text-white"
           >
             DRIVE
           </motion.h1>
         </div>
 
         {/* Centerpiece Car + Left/Right Editorial Rails */}
-        <div className="relative z-20 -mt-9 flex flex-col items-center sm:-mt-16 lg:-mt-22">
-          {/* Step 5: Left Rail */}
+        <div className="relative z-20 -mt-9 flex flex-col items-center [transform-style:preserve-3d] sm:-mt-16 lg:-mt-22">
+          {/* Step 7: Left Rail */}
           <motion.div
-            initial={shouldAnimate ? { opacity: 0, y: 16 } : false}
-            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: 0.85, delay: 1.25, ease: EASE_LUXURY }}
-            className="pointer-events-auto order-2 mt-6 flex flex-col items-center text-center lg:absolute lg:top-[40%] lg:left-0 lg:z-30 lg:mt-0 lg:items-start lg:text-left"
+            initial={
+              shouldAnimate ? { opacity: 0, z: 360, scale: 1.12, x: -32 } : false
+            }
+            animate={
+              isReady
+                ? { opacity: 1, z: 0, scale: 1, x: 0 }
+                : { opacity: 0, z: 360, scale: 1.12, x: -32 }
+            }
+            style={{ transformPerspective: 900 }}
+            transition={{ duration: 0.95, delay: 1.55, ease: EASE_LUXURY }}
+            className="pointer-events-auto order-2 mt-6 flex flex-col items-center text-center will-change-transform lg:absolute lg:top-[40%] lg:left-0 lg:z-30 lg:mt-0 lg:items-start lg:text-left"
           >
             <button
               type="button"
@@ -162,21 +186,31 @@ export function HeroSection({
             </p>
           </motion.div>
 
-          {/* Step 4: Balanced Centerpiece Car + Turntable */}
+          {/* Step 5: Balanced Centerpiece Car + Turntable */}
           <motion.div
-            initial={shouldAnimate ? { opacity: 0, y: 24 } : false}
-            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-            transition={{ duration: 1.05, delay: 0.78, ease: EASE_LUXURY }}
-            className="relative order-1 w-full max-w-[620px] sm:max-w-[760px] lg:max-w-[840px]"
+            initial={
+              shouldAnimate ? { opacity: 0, z: 540, scale: 1.22, y: 24 } : false
+            }
+            animate={
+              isReady
+                ? { opacity: 1, z: 0, scale: 1, y: 0 }
+                : { opacity: 0, z: 540, scale: 1.22, y: 24 }
+            }
+            style={{ transformPerspective: 900 }}
+            transition={{ duration: 1.25, delay: 0.95, ease: EASE_LUXURY }}
+            className="relative order-1 w-full max-w-[620px] will-change-transform sm:max-w-[760px] lg:max-w-[840px]"
           >
             <div className="relative flex w-full items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeSlide.id}
-                  initial={shouldAnimate ? { opacity: 0, y: 8 } : false}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={
+                    shouldAnimate ? { opacity: 0, z: 120, scale: 1.06 } : false
+                  }
+                  animate={{ opacity: 1, z: 0, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                  style={{ transformPerspective: 900 }}
+                  transition={{ duration: 0.5, ease: EASE_LUXURY }}
                   className="relative flex w-full justify-center"
                 >
                   <div
@@ -193,12 +227,19 @@ export function HeroSection({
               </AnimatePresence>
             </div>
 
-            {/* Elliptical Showroom Turntable Ring */}
+            {/* Step 6: Elliptical Showroom Turntable Ring */}
             <motion.div
-              initial={shouldAnimate ? { opacity: 0 } : false}
-              animate={isReady ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.85, delay: 1.05, ease: EASE_LUXURY }}
-              className="relative z-20 -mt-6 flex flex-col items-center sm:-mt-8"
+              initial={
+                shouldAnimate ? { opacity: 0, z: 340, scale: 1.12, y: 18 } : false
+              }
+              animate={
+                isReady
+                  ? { opacity: 1, z: 0, scale: 1, y: 0 }
+                  : { opacity: 0, z: 340, scale: 1.12, y: 18 }
+              }
+              style={{ transformPerspective: 900 }}
+              transition={{ duration: 0.95, delay: 1.32, ease: EASE_LUXURY }}
+              className="relative z-20 -mt-6 flex flex-col items-center will-change-transform sm:-mt-8"
             >
               <div
                 aria-hidden="true"
@@ -237,12 +278,19 @@ export function HeroSection({
             </motion.div>
           </motion.div>
 
-          {/* Step 6: Right Rail */}
+          {/* Step 8: Right Rail */}
           <motion.div
-            initial={shouldAnimate ? { opacity: 0, y: 16 } : false}
-            animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: 0.85, delay: 1.45, ease: EASE_LUXURY }}
-            className="pointer-events-auto order-3 mt-6 flex flex-col items-center text-center lg:absolute lg:top-[38%] lg:right-0 lg:z-30 lg:mt-0 lg:items-end lg:text-right"
+            initial={
+              shouldAnimate ? { opacity: 0, z: 360, scale: 1.12, x: 32 } : false
+            }
+            animate={
+              isReady
+                ? { opacity: 1, z: 0, scale: 1, x: 0 }
+                : { opacity: 0, z: 360, scale: 1.12, x: 32 }
+            }
+            style={{ transformPerspective: 900 }}
+            transition={{ duration: 0.95, delay: 1.75, ease: EASE_LUXURY }}
+            className="pointer-events-auto order-3 mt-6 flex flex-col items-center text-center will-change-transform lg:absolute lg:top-[38%] lg:right-0 lg:z-30 lg:mt-0 lg:items-end lg:text-right"
           >
             <div className="space-y-1.5">
               <p className="font-mono text-[10px] tracking-[0.24em] text-[#9A7437] uppercase dark:text-[#C9A86A]">
@@ -281,12 +329,19 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Step 7: Bottom Edge: Socials + Scroll Indicator */}
+      {/* Step 9: Bottom Edge: Socials + Scroll Indicator */}
       <motion.div
-        initial={shouldAnimate ? { opacity: 0, y: 12 } : false}
-        animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-        transition={{ duration: 0.85, delay: 1.65, ease: EASE_LUXURY }}
-        className="relative z-20 mx-auto mt-4 flex w-full max-w-7xl items-end justify-between border-t border-black/10 px-6 pt-4 lg:px-10 dark:border-white/10"
+        initial={
+          shouldAnimate ? { opacity: 0, z: 260, scale: 1.08, y: 20 } : false
+        }
+        animate={
+          isReady
+            ? { opacity: 1, z: 0, scale: 1, y: 0 }
+            : { opacity: 0, z: 260, scale: 1.08, y: 20 }
+        }
+        style={{ transformPerspective: 900 }}
+        transition={{ duration: 0.95, delay: 1.95, ease: EASE_LUXURY }}
+        className="relative z-20 mx-auto mt-4 flex w-full max-w-7xl items-end justify-between border-t border-black/10 px-6 pt-4 will-change-transform lg:px-10 dark:border-white/10"
       >
         <div className="flex items-center gap-4">
           <span className="font-mono text-[10px] tracking-[0.26em] text-zinc-500 uppercase">
